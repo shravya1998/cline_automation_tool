@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repo Pipeline Trigger</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Trigger Repo Pipeline</h2>
+    <form method="POST">
+      <input type="text" name="repo_url" placeholder="Enter GitHub Repo URL" required>
+      <br>
+      <button type="submit">Submit</button>
+    </form>
+    {% if repo_url %}
+      <div class="message" id="message">
+        Submitted Repo URL: {{ repo_url }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Optional interactivity: Fade in message -->
+  <script>
+    const message = document.getElementById('message');
+    if (message) {
+      message.style.opacity = 0;
+      let op = 0;
+      const timer = setInterval(() => {
+        if(op >= 1) clearInterval(timer);
+        message.style.opacity = op;
+        op += 0.05;
+      }, 30);
+    }
+  </script>
+</body>
+</html>

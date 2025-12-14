@@ -1,0 +1,31 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV HOME=/root
+
+# Install core system dependencies for Cline Core
+RUN apt-get update && apt-get install -y \
+    curl wget unzip git nano \
+    ca-certificates gnupg \
+    sqlite3 libsqlite3-dev \
+    libnss3 libatk-bridge2.0-0 libdrm2 libdbus-1-3 \
+    libxkbcommon0 libasound2 libxcomposite1 \
+    libxrandr2 libxdamage1 libgbm1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Node.js 20+
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y nodejs
+
+# Create correct cline folder structure
+RUN mkdir -p /root/.cline/data \
+    && mkdir -p /root/.cline/logs \
+    && chmod -R 777 /root/.cline
+
+# Install cline globally
+RUN npm install -g cline
+
+# Verify installs
+RUN node -v && npm -v && cline version
+
+WORKDIR /workspace

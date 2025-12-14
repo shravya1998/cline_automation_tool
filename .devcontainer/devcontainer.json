@@ -1,0 +1,24 @@
+{
+  "name": "Cline DevContainer",
+  "dockerFile": "Dockerfile",
+  "context": "..",
+  "remoteUser": "root", 
+  "containerUser": "root",
+
+
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash"
+  },
+
+  "postCreateCommand": "cline core install",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-node-azure-pack"
+      ]
+
+    
+    }
+  }
+}
